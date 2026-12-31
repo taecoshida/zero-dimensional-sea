@@ -1,0 +1,289 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Finite configurations and dense generation by conjugate finite subgroups}}
+\definecolor{ink}{RGB}{19,65,85}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\sffamily MDG-ZDS-A\quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\color{ink}\small\sffamily Compact Lie groups}
+\fancyfoot[L]{\small\sffamily Private draft \quad 31 December 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\ttt}{\mathfrak t}
+\newcommand{\St}{\operatorname{Stab}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\noindent{\color{ink}\LARGE\bfseries Finite configurations and dense generation\\[4pt]
+by conjugate finite subgroups\par}
+\vspace{8pt}
+\noindent\textbf{Abstract.}
+We ask how many finite point sets reproduce the fixed points of a compact
+Euclidean figure in every action with closed stabilizers. The minimum is one,
+two or countably infinite. The distinction between the first two cases depends
+on the embedded action. The obstruction to finiteness is a circle quotient.
+We give a compact Lie group proof using a finite subgroup with finite
+centralizer, and exhibit all three values in dimension four.
+
+\sect{What a family of configurations tests}
+Put $G=\operatorname{Isom}(\R^n)$, $n\ge 0$. Write $\St$ for the full setwise
+stabilizer in $G$. For nonempty compact $M$ let $H=\St(M)$.
+The function $x\mapsto\max_{y\in M}\|x-y\|^2$ is coercive and strictly convex
+(subtract $\|x\|^2$ to obtain a convex function). Its unique minimizer is fixed
+by $H$. Taking this point as origin makes $H$ a closed subgroup of $O(n)$,
+hence a compact Lie group.
+
+For any $G$-set $X$ with closed point stabilizers, evaluation at $eH$
+identifies equivariant maps $G/H\to X$ with $X^H$, by $gH\mapsto gx$
+for $x\in X^H$. A nonempty family of nonempty finite sets $F_i$ replaces $M$
+if for every such $X$,
+\[
+  \bigcap_i X^{\St(F_i)}=X^H.
+\]
+This tests the closed group $L=\overline{\langle\St(F_i):i\rangle}$.
+Indeed, the left side equals $X^L$ by closedness. Testing $eH$ in $G/H$
+and $eL$ in $G/L$ gives both inclusions, so replacement means $L=H$.
+Combining the $F_i$ into a single ordered tuple would test the intersection
+of their stabilizers, a different operation. Let $r(M)$ be the least cardinality of a replacing family.
+
+\begin{thm}\label{class}
+Call $H$ of block form if for some orthogonal splitting $\R^n=W\oplus U$,
+\[
+ H=\{\operatorname{diag}(d,u):d\in D,\ u\in O(U)\},
+ \qquad D\le O(W)\ \text{finite}.
+\]
+With $\T=S^1$, the mutually exclusive cases are
+\[
+ r(M)=\begin{cases}
+ 1 & H\text{ has block form},\\
+ 2 & H\text{ lacks block form and has no continuous quotient }\T,\\
+ \aleph_0 & H\text{ admits a continuous surjection onto }\T.
+ \end{cases}
+\]
+In the second case the sets may be chosen congruent. For $n\le3$ only the
+first case occurs. For every $n\ge4$ a union of three circles and $n-4$
+isolated points can require $\aleph_0$ sets.
+\end{thm}
+
+\newpage
+\sect{A finite subgroup meeting every component}
+We first prove the group statement behind the upper bound of two.
+Write $H^0$ for the identity component, and $T[m]$ for the kernel of
+multiplication by $m$ on a torus $T$.
+\begin{thm}\label{dense}
+Let $H$ be any compact Lie group with no continuous quotient $\T$.
+Let $T$ be a maximal torus of $H^0$, $N=N_H(T)$, $d=|N/T|$,
+$r=\dim T$, and $m=\operatorname{lcm}(3,d)$. There is a finite $A\le N$
+of order $dm^r$ for which
+\[
+ \overline{\langle A,hAh^{-1}\rangle}=H
+\]
+for all $h\in H^0$ outside a countable union of closed Haar-null sets.
+Conversely, dense generation by finitely many finite subgroups rules out
+a continuous circle quotient.
+\end{thm}
+\begin{proof}[Construction of $A$]
+Maximal torus conjugacy gives $H=H^0N$. The group $Q=N/T$ is finite
+since its kernel over $H/H^0$ is the Weyl group of $H^0$.
+We give the finite supplement argument explicitly (compare \cite[Lemma 3.6]{G}).
+Choose a normalized section $s:Q\to N$. Write $T$ additively and put
+$c(p,q)=s(p)s(q)s(pq)^{-1}\in T$. The conjugation action of $Q$ is well
+defined. Summing the cocycle identity over the last variable gives
+\[
+ d\,c(p,q)=b(p)+p b(q)-b(pq),\qquad b(p)=\sum_{v\in Q}c(p,v).
+\]
+By divisibility take $d\,a(p)=b(p)$ with $a(1)=0$. Replacing $s(p)$
+by $s'(p)=(-a(p))s(p)$ makes all defects lie in $T[d]$. Hence
+$A=T[m]s'(Q)$ is a finite subgroup of the stated order, surjecting onto $Q$.
+
+We claim $\hh^A=0$ for the adjoint action on $\hh=\Lie(H)$.
+In the complexified root decomposition, every root $\alpha$ is nontrivial
+on $T[3]$ since $\alpha$ paired with its coroot is $2$.
+Thus $\hh^{T[3]}=\ttt=\Lie(T)$. The ordinary Weyl group fixes in $\ttt$
+precisely the central Lie algebra, by its root reflections. Hence $\hh^A$
+identifies with the $F=H/H^0$ invariants in $\Lie(V)$, where
+$S=[H^0,H^0]$ and $V=H^0/S$ is a torus. Here the central Lie algebra
+maps isomorphically and $H$-equivariantly onto $\Lie(V)$.
+
+If these invariants were nonzero, averaging on the dual would give a
+nonzero invariant character $\chi$ in the character lattice of $V$.
+Indeed the invariant dual space has the same dimension and is defined over
+$\mathbb Q$ in a lattice basis. In $H/S$, take representatives $r_i$ of
+the cosets of $V$ and write $gr_i=r_{\pi_g(i)}v_i(g)$.
+Then $g\mapsto\prod_i\chi(v_i(g))$ is a continuous homomorphism by the
+permutation rule, and restricts to $\chi^{|F|}$ on $V$. This is onto $\T$
+by connectedness, a contradiction. In particular $C_H(A)$ is finite, since its Lie algebra is zero.
+\end{proof}
+
+\newpage
+\sect{Why two conjugates suffice}
+\begin{lem}\label{generic}
+Suppose a finite $A\le H$ meets every component of a compact Lie group
+$H$ and $\hh^A=0$. Then the exceptional set of $h$ in
+Theorem~\ref{dense} is contained in a countable union of lower-dimensional
+closed submanifolds of $H^0$.
+\end{lem}
+\begin{proof}
+For any closed subgroup $L\le H$, the space $(H/L)^A$ is finite
+(cf.\ \cite[Section 2]{F}). At any fixed coset $xL$ the tangent representation
+is a quotient of $\hh$ by $\Ad(x)\Lie(L)$, via the orbit map at that
+coset. Taking $A$-invariants is exact by averaging. The fixed tangent
+space is therefore zero. An invariant metric and its exponential chart
+show that the fixed points are isolated, and compactness gives finiteness.
+
+There are at most countably many conjugacy classes of closed subgroups
+of $H$ by Palais \cite[Corollary 1.7.27]{P}. For each representative $L$,
+the conjugates containing $A$ are parametrized, possibly with repetition,
+by $(H/L)^A$. Thus only countably many proper closed subgroups $K$
+contain $A$. Each has smaller dimension than $H$, since otherwise it
+contains $H^0$ and meets every component. For any such $K$,
+\[
+ hAh^{-1}\le K\quad\Longleftrightarrow\quad h^{-1}K\in(H/K)^A.
+\]
+This confines $h$ to finitely many right cosets of $K$, intersected with
+$H^0$. Every failure of dense generation occurs in this list by taking
+$K$ to be the closure of the generated subgroup.
+\end{proof}
+\begin{proof}[Conclusion of Theorem~\ref{dense}]
+Apply Lemma~\ref{generic} to the subgroup constructed above. For the converse,
+finitely many finite subgroups of $\T$ generate a finite subgroup, as is
+seen by taking the least common multiple of their orders.
+\end{proof}
+
+\noindent\textbf{The countable bound.}
+For any compact Lie group $H$, torsion elements are dense
+\cite[Lemma 4.2]{R}. Indeed, for $x\in H$ the closure $C$ of its powers
+is compact abelian Lie. If $q=|C/C^0|$, take $y\in C^0$ with $y^q=x^q$.
+Then $xy^{-1}$ is torsion and $y$ is a limit of torsion points in the
+torus $C^0$. Their products with $xy^{-1}$ approximate $x$.
+Second countability now gives a countable dense set of torsion elements.
+Their cyclic subgroups suffice, independently of Theorem~\ref{dense}.
+
+\noindent\textbf{Relation to generation results.}
+The circle obstruction is related to \cite[Corollary 2.5 and Remark 2.6]{BG}.
+In the connected compact semisimple case two conjugate maximal tori
+generate densely for generic conjugation. Indeed only finitely many connected
+closed subgroups contain $T$, by the one-dimensional root spaces. For a
+proper such $L$, the condition $hTh^{-1}\le L$ implies $h\in L N_H(T)$
+by torus conjugacy in $L$, a null set. The closure generated by the tori is
+connected. Such a pair gives a dense pair of conjugate elements by taking a dense
+cyclic generator of the first torus and its conjugate. Openness
+\cite[Theorem 2.4(a)]{C} then permits torsion approximation. The argument
+above also treats a positive-dimensional torus quotient of $H^0$ on
+which the other components act without fixed vectors.
+
+\newpage
+\sect{Realizing the stabilizers}
+\begin{lem}\label{clusters}
+For finite $D\le O(W)$ there is a finite affinely spanning set in $W$
+with full Euclidean stabilizer exactly $D$.
+\end{lem}
+\begin{proof}
+In dimension zero take the origin. In dimension one use the asymmetric
+template $\{0,1,3\}$. In dimension $s\ge2$ use
+$\{0,2e_1,2^2e_2,\ldots,2^s e_s\}$. Its squared edge lengths have distinct
+base-four expansions, so every edge and hence every vertex is fixed by
+any symmetry. Affine spanning gives trivial ambient stabilizer.
+
+Choose $p$ outside the fixed spaces of all nonidentity elements of $D$.
+For $D\ne1$ let $\delta$ be the minimum separation of its orbit. Put a
+translated, scaled template $P$ inside $B(p,\delta/5)$. The graph joining
+pairs at distance less than $\delta/2$ in $\bigcup_{a\in D}aP$ has precisely
+the sets $aP$ as its components. A symmetry sends $P$ to some $aP$ and
+therefore equals $a$. All $a\in D$ work. For $D=1$ use the template alone.
+Compare the representation approach of \cite[Theorem 1]{Pat}.
+\end{proof}
+
+\begin{proof}[Proof of the classification in Theorem~\ref{class}]
+Any symmetry of a finite nonempty $F$ fixes its centroid $b$. About $b$,
+its full stabilizer is the direct product of the finite symmetry group on
+$W=\operatorname{span}(F-b)$ and $O(W^\perp)$, since all orthogonal
+extensions are allowed. Finiteness follows from faithful permutation of $F$
+on its affine hull. When $\St(F)=H$, changing the origin from $b$ to the
+chosen fixed point of $H$ leaves the linear action unchanged. Conversely,
+Lemma~\ref{clusters} on $W$ realizes any such block group in the ambient space.
+
+If $\phi:H\to\T$ is a continuous surjection, each replacing stabilizer lies
+in $H$. Its pointwise kernel on $F_i$ is $O(k)$ for the normal dimension
+$k$, generated by reflections (trivial for $k=0$). Its image lies in
+$\{\pm1\}$ and the permutation quotient is finite. Thus finitely many
+such stabilizers have jointly finite image after taking the closed
+generated group, contradicting surjectivity. The countable bound and
+Lemma~\ref{clusters} give equality in this case. Without a circle quotient
+use Theorem~\ref{dense} and realize $A$ by $F$. Then $F,hF$ suffice.
+\end{proof}
+
+\noindent\textbf{Dimensions at most three.}
+Finite $H$ is covered. Infinite $H$ has positive-dimensional $H^0$.
+In dimension two this contains all rotations, and their orbits force
+$O(2)$. In dimension three the cross product excludes a two-dimensional
+Lie subalgebra of $\mathfrak{so}(3)$. Full rotations force $O(3)$ by
+spherical orbits. Otherwise $H^0$ rotates about an axis. Its normalizer
+preserves the axis, and its circular orbits force every plane reflection
+through it. Thus $H$ is $O(2)\times1$ or $O(2)\times O(1)$ in axial
+coordinates. Both have block form.
+
+\newpage
+\sect{Three circles and the role of the embedding}
+For $a\in\C$ let $P_a:\R^2\to\C^2$ send $z$ to $(z,az)$, identifying
+$\R^2$ with $\C$. Take the union of $P_a(\T)$ for $a=0,i,1+i$.
+The three connected components have distinct squared radii $1,2,3$.
+An isometry of the union fixes each circle, hence its center $0$.
+It acts by $gP_a=P_a R_a$ for $R_a\in O(2)$, since $P_a$ is a scaled
+isometric embedding. The real Gram blocks satisfy
+\[
+ R_a^{\mathsf T}(P_a^{\mathsf T}P_b) R_b=P_a^{\mathsf T}P_b,\qquad
+ P_0^{\mathsf T}P_b=I,\qquad
+ P_i^{\mathsf T}P_{1+i}=\begin{pmatrix}2&1\\-1&2\end{pmatrix}.
+\]
+Thus all $R_a$ coincide. Commuting with the last block forces determinant
+$+1$, since its skew part is a nonzero multiple of the area form.
+The first two planes span $\R^4$, and all simultaneous complex rotations work.
+The full stabilizer is the scalar circle. In higher dimensions add the
+isolated points $j e_{4+j}$ for $1\le j\le n-4$. The circle components
+still fix the center and their span, and distinct norms fix the remaining
+basis directions. This proves the last assertion of Theorem~\ref{class}. For the related
+complex triple-product invariant see \cite[Eq.\ (1.4)]{CW}.
+
+\noindent\textbf{A second example.}
+Replace $0,i,1+i$ by $0,1,2$. Now the last block is $3I$ and the full
+stabilizer is $\{\operatorname{diag}(R,R):R\in O(2)\}$. It has no circle
+quotient, yet its identity component fixes only $0$. Any invariant finite
+set would have to lie there by connectedness, giving too much symmetry.
+Thus $r=2$. The standard action $\operatorname{diag}(R,I_2)$ has $r=1$
+by Lemma~\ref{clusters} on the fixed plane. This also explains why the
+abstract group alone cannot decide the minimum.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{BG} E. Breuillard and T. Gelander, \emph{On dense free subgroups of Lie groups},
+\href{https://arxiv.org/abs/math/0206236}{\mbox{arXiv:math/0206236}}.
+\bibitem{CW} T. Chien and S. Waldron, \emph{A characterisation of projective unitary
+equivalence of finite frames}, \href{https://arxiv.org/abs/1312.5393}{arXiv:1312.5393}.
+\bibitem{C} A. Chirvasitu, \emph{Large sets of generating tuples for Lie groups},
+\href{https://arxiv.org/abs/2106.11955}{arXiv:2106.11955}.
+\bibitem{F} H. Fausk, \emph{Survey on the Burnside ring of compact Lie groups},
+J. Lie Theory \textbf{18} (2008), 351--368.
+\bibitem{G} T. Gelander, \emph{Limits of finite homogeneous metric spaces},
+Enseign. Math. (2) \textbf{59} (2013), 195--206.
+\bibitem{P} R. S. Palais, \emph{The Classification of G-Spaces},
+Mem. Amer. Math. Soc. \textbf{36} (1960).
+\bibitem{Pat} M. M. Patnaik, \emph{Isometry dimension of finite groups},
+J. Algebra \textbf{246} (2001), 641--646.
+\bibitem{R} K. Ben Rejeb, \emph{Regular homeomorphisms of $\mathbb R^3$ and of
+$\mathbb S^3$}, Hokkaido Math. J. \textbf{47} (2018), 351--371,
+\href{https://doi.org/10.14492/hokmj/1529308823}{doi:10.14492/hokmj/1529308823}.
+\end{thebibliography}
+\endgroup
+\end{document}
